@@ -179,3 +179,4 @@ create policy "video_thumbnails_bucket_delete" on storage.objects for delete to 
       or ((storage.foldername(name))[1] = auth.uid()::text and public.is_teacher())
     )
   );
+

@@ -97,3 +97,4 @@ grant execute on function public.can_manage_test(uuid) to authenticated;
 
 -- Also double-check future tables in public do NOT grant privileges to anon
 alter default privileges in schema public revoke all on tables from anon;
+

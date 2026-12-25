@@ -32,3 +32,4 @@ All tables use PostgreSQL `uuid` primary keys (`gen_random_uuid()`) and `timesta
 - **No client payment tampering**: `payments` and `payment_transactions` are read-only for students; only trusted `service_role` Edge Functions / verified webhooks can write them.
 - **Idempotency**: Unique `idempotency_key` / `client_operation_id` columns on `test_attempts`, `assignment_submissions`, `practice_attempts`, `practice_answers`, and `payments`.
 - **Analytics view**: `public.admin_dashboard_summary` uses `security_invoker = true` so RLS is never bypassed.
+

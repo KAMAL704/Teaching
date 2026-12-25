@@ -136,3 +136,4 @@ end;
 $$;
 
 grant execute on function public.is_trusted_backend_caller() to authenticated;
+

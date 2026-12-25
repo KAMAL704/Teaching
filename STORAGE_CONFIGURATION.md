@@ -14,3 +14,4 @@ All 8 Supabase Storage buckets are **private (`public = false`)** with strict MI
 | `video-thumbnails` | No | 5 MiB | `image/jpeg`, `image/png`, `image/webp` | Active users read; Teacher/Admin upload |
 
 Recorded lecture video files are **not** stored in Supabase Storage or PostgreSQL — metadata and provider IDs live in `public.recorded_classes` for Mux or Cloudflare Stream delivery.
+
