@@ -46,8 +46,14 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Welcome back'), findsOneWidget);
-      expect(find.text('Sign In'), findsOneWidget);
+      expect(find.text('Student Login'), findsOneWidget);
+      expect(find.text('Sign In as Student'), findsOneWidget);
+
+      await tester.tap(find.text('Teacher'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Teacher Login'), findsOneWidget);
+      expect(find.text('Sign In as Teacher'), findsOneWidget);
     });
 
     testWidgets('student cannot navigate to /admin and stays on /student', (

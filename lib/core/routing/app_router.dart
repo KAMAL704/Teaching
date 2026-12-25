@@ -294,11 +294,25 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               ? auth.message
               : 'Unable to verify your account status.';
           return Scaffold(
-            body: ErrorStateView(
-              title: 'Could Not Load Account',
-              message: message,
-              onRetry: () =>
-                  ref.read(authControllerProvider.notifier).refreshProfile(),
+            body: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ErrorStateView(
+                    title: 'Could Not Load Account',
+                    message: message,
+                    onRetry: () => ref
+                        .read(authControllerProvider.notifier)
+                        .refreshProfile(),
+                  ),
+                  TextButton.icon(
+                    onPressed: () =>
+                        ref.read(authControllerProvider.notifier).signOut(),
+                    icon: const Icon(Icons.logout_rounded, size: 18),
+                    label: const Text('Sign Out & Switch Account'),
+                  ),
+                ],
+              ),
             ),
           );
         },

@@ -165,6 +165,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               textInputAction: TextInputAction.next,
               decoration: const InputDecoration(
                 labelText: 'Email address',
+                hintText: 'you@gmail.com',
+                helperText: 'Any email works — college email is optional/not required',
                 prefixIcon: Icon(Icons.mail_outline_rounded),
               ),
               validator: (v) {
