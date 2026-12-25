@@ -82,17 +82,17 @@ class AdminDashboardScreen extends ConsumerWidget {
     final modules = [
       (
         'Students',
-        'Create, import & manage students',
+        'Create, suspend & manage students',
         Icons.school_outlined,
         '/admin/students',
-        'Phase 2',
+        'Live',
       ),
       (
         'Teachers',
-        'Assign subjects & batch permissions',
+        'Create teacher logins & manage access',
         Icons.co_present_outlined,
         '/admin/teachers',
-        'Phase 2',
+        'Live',
       ),
       (
         'Courses & Syllabus',
@@ -196,17 +196,34 @@ class AdminDashboardScreen extends ConsumerWidget {
                           ],
                         ),
                       ),
-                      OutlinedButton.icon(
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: Colors.white,
-                          side: BorderSide(
-                            color: Colors.white.withValues(alpha: 0.4),
+                      Wrap(
+                        spacing: 10,
+                        runSpacing: 10,
+                        children: [
+                          FilledButton.icon(
+                            style: FilledButton.styleFrom(
+                              backgroundColor: AppColors.teacherAccent,
+                            ),
+                            onPressed: () => context.go('/admin/teachers'),
+                            icon: const Icon(
+                              Icons.person_add_alt_1_rounded,
+                              size: 18,
+                            ),
+                            label: const Text('Create Teacher Login'),
                           ),
-                        ),
-                        onPressed: () =>
-                            ref.invalidate(adminDirectoryStatsProvider),
-                        icon: const Icon(Icons.refresh_rounded, size: 18),
-                        label: const Text('Refresh Counts'),
+                          OutlinedButton.icon(
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              side: BorderSide(
+                                color: Colors.white.withValues(alpha: 0.4),
+                              ),
+                            ),
+                            onPressed: () =>
+                                ref.invalidate(adminDirectoryStatsProvider),
+                            icon: const Icon(Icons.refresh_rounded, size: 18),
+                            label: const Text('Refresh Counts'),
+                          ),
+                        ],
                       ),
                     ],
                   ),

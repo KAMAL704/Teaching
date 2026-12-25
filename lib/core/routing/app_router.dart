@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/admin/dashboard/admin_dashboard_screen.dart';
+import '../../features/admin/students/admin_students_screen.dart';
+import '../../features/admin/teachers/admin_teachers_screen.dart';
 import '../../features/auth/domain/auth_state.dart';
 import '../../features/auth/presentation/controllers/auth_controller.dart';
 import '../../features/auth/presentation/screens/forgot_password_screen.dart';
@@ -523,27 +525,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/admin/students',
-            builder: (ctx, _) => ModuleRoadmapView(
-              icon: Icons.school_outlined,
-              title: 'Student Management',
-              phaseLabel: 'Scheduled for Phase 2',
-              description:
-                  'Create, import (CSV/Excel), assign batches, and manage '
-                  'student accounts in Phase 2.',
-              onReturn: () => ctx.go('/admin'),
-            ),
+            builder: (_, _) => const AdminStudentsScreen(),
           ),
           GoRoute(
             path: '/admin/teachers',
-            builder: (ctx, _) => ModuleRoadmapView(
-              icon: Icons.co_present_outlined,
-              title: 'Teacher Management',
-              phaseLabel: 'Scheduled for Phase 2',
-              description:
-                  'Provision faculty via the create-user Edge Function and '
-                  'assign subjects and batches in Phase 2.',
-              onReturn: () => ctx.go('/admin'),
-            ),
+            builder: (_, _) => const AdminTeachersScreen(),
           ),
           GoRoute(
             path: '/admin/courses',
