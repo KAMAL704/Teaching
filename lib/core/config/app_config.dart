@@ -9,9 +9,16 @@
 class AppConfig {
   const AppConfig._();
 
-  static const String supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+  // Default values point to the project's PUBLIC URL and PUBLIC publishable key
+  // (safe for client apps; all access is enforced by PostgreSQL RLS).
+  // Override anytime with `--dart-define-from-file=.env` for staging/other envs.
+  static const String supabaseUrl = String.fromEnvironment(
+    'SUPABASE_URL',
+    defaultValue: 'https://qngtfcgnmbekvazzcdrr.supabase.co',
+  );
   static const String supabaseAnonKey = String.fromEnvironment(
     'SUPABASE_ANON_KEY',
+    defaultValue: 'sb_publishable_6wkhjekFhGM20XW8CJHmAA_gp0hZuWu',
   );
   static const String appEnv = String.fromEnvironment(
     'APP_ENV',
